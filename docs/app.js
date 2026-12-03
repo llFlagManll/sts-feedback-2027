@@ -180,7 +180,7 @@ function payload() {
   for (const section of sections) {
     for (const question of section.questions) {
       const value = answers.get(question.key);
-      result[question.key] = Array.isArray(value) ? value : (value || '').trim();
+      result[question.key] = question.multiple ? (value || []) : (value || '').trim();
       if (question.followup) {
         const [note] = question.followup;
         result[note] = (answers.get(note) || '').trim();
@@ -194,13 +194,19 @@ function payload() {
   return result;
 }
 
+function setWorking(working) {
+  form.querySelectorAll('#questions input, #questions textarea, #questions button, #back, #submit')
+    .forEach((control) => { control.disabled = working; });
+  byId('sections').querySelectorAll('button')
+    .forEach((button, index) => { button.disabled = working || index > visited; });
+  if (working) form.setAttribute('aria-busy', 'true');
+  else form.removeAttribute('aria-busy');
+}
+
 function unlock(message) {
   clearTimeout(timer);
   timer = undefined;
-  submit.disabled = false;
-  byId('back').disabled = false;
-  byId('sections').querySelectorAll('button').forEach((button, index) => { button.disabled = index > visited; });
-  form.removeAttribute('aria-busy');
+  setWorking(false);
   announce(message);
 }
 
@@ -225,10 +231,7 @@ form.addEventListener('submit', (event) => {
   payloadField.value = JSON.stringify({ id: submissionId, answers: data, website: byId('website').value });
   post.append(payloadField);
   document.body.append(post);
-  submit.disabled = true;
-  byId('back').disabled = true;
-  byId('sections').querySelectorAll('button').forEach((button) => { button.disabled = true; });
-  form.setAttribute('aria-busy', 'true');
+  setWorking(true);
   announce('Отправляем ответы…', true);
   timer = setTimeout(() => unlock('Подтверждение пока не пришло. Ответы остались в форме. Можно нажать «Отправить» ещё раз.'), 25000);
   post.submit();
