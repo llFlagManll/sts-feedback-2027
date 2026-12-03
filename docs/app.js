@@ -33,6 +33,7 @@ const byId = (id) => document.getElementById(id);
 const form = byId('feedback');
 const submit = byId('submit');
 const status = byId('form-status');
+const intakeOpen = /^https:\/\/script\.google\.com\/macros\/s\/[A-Za-z0-9_-]+\/exec$/.test(INTAKE_URL);
 const answers = new Map();
 let step = 0;
 let visited = 0;
@@ -215,16 +216,15 @@ byId('next').addEventListener('click', () => show(step + 1));
 form.addEventListener('submit', (event) => {
   event.preventDefault();
   if (step !== sections.length - 1 || timer) return;
+  if (!intakeOpen) {
+    announce('Приём ответов ещё не открыт.');
+    return;
+  }
   const data = payload();
   if (!Object.values(data).some((value) => value.length)) {
     announce('Ответь хотя бы на один вопрос, чтобы отправить анкету.');
     return;
   }
-  if (!/^https:\/\/script\.google\.com\/macros\/s\/[A-Za-z0-9_-]+\/exec$/.test(INTAKE_URL)) {
-    announce('Приём ответов ещё не подключён.');
-    return;
-  }
-
   submissionId ||= crypto.randomUUID();
   const post = element('form', { action: INTAKE_URL, target: 'receipt', method: 'post', hidden: '' });
   const payloadField = element('input', { type: 'hidden', name: 'payload' });
@@ -258,5 +258,6 @@ window.addEventListener('message', (event) => {
 const trap = element('div', { class: 'trap', 'aria-hidden': 'true' });
 trap.append(element('label', { for: 'website' }, 'Сайт'), element('input', { id: 'website', type: 'text', tabindex: '-1', autocomplete: 'off' }));
 form.append(trap);
+byId('availability').hidden = intakeOpen;
 form.hidden = false;
 show(0, false);

@@ -52,6 +52,7 @@ h1 em { font-style: normal; color: #ff5057; white-space: nowrap; }
 .section-button[aria-current="step"] span { color: var(--deep-red); }
 .privacy { border-top: 1px solid #d5d4ce; margin-top: 1.35rem; padding-top: 1.15rem; color: var(--muted); font-size: .875rem; }
 .privacy strong { color: var(--ink); display: block; margin-bottom: .2rem; }
+.availability { margin-bottom: .75rem; border-left: 3px solid var(--red); padding: .2rem .7rem; font-size: .9375rem; }
 .card { background: white; border: 1px solid var(--line); border-radius: 12px; box-shadow: 0 10px 24px #19191907; overflow: hidden; }
 .card-heading { padding: clamp(1.15rem, 4vw, 2rem) clamp(1.05rem, 4vw, 2.25rem) 1.35rem; border-bottom: 1px solid var(--line); }
 .step-kicker { color: var(--deep-red); font-size: .875rem; font-weight: 720; margin-bottom: .24rem; }
