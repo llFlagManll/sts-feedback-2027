@@ -10,7 +10,7 @@
   <title>Как тебе работается в СТС? — СибТехноСтрой</title>
   <link rel="icon" href="assets/sts-logo.png" type="image/png">
   <link rel="stylesheet" href="styles.css">
-  <script type="module" src="app.js"></script>
+  <script type="module" src="app.js?v=3"></script>
 </head>
 <body>
   <a class="skip" href="#survey">Перейти к анкете</a>
@@ -67,7 +67,10 @@
         <h2 tabindex="-1">Спасибо, что рассказал</h2>
         <p>Ответы получены. После опроса мы расскажем команде, что услышали и с каких изменений начнём.</p>
       </section>
-      <iframe name="receipt" id="receipt" title="Подтверждение записи ответа" hidden></iframe>
+      <form method="post" target="response-frame" id="intake" hidden>
+        <input type="hidden" name="payload" id="intake-payload">
+      </form>
+      <iframe name="response-frame" title="Подтверждение записи ответа" hidden></iframe>
     </div>
   </main>
   <footer class="shell footer"><span>СибТехноСтрой</span><a href="https://sts19.ru/">Сайт компании</a></footer>

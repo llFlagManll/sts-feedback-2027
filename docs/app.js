@@ -1,4 +1,4 @@
-import { INTAKE_URL } from './config.js';
+import { INTAKE_URL } from './config.js?v=3';
 
 const sections = [
   {
@@ -31,6 +31,7 @@ const sections = [
 
 const byId = (id) => document.getElementById(id);
 const form = byId('feedback');
+const intake = byId('intake');
 const submit = byId('submit');
 const status = byId('form-status');
 const intakeOpen = /^https:\/\/script\.google\.com\/macros\/s\/[A-Za-z0-9_-]+\/exec$/.test(INTAKE_URL);
@@ -226,16 +227,12 @@ form.addEventListener('submit', (event) => {
     return;
   }
   submissionId ||= crypto.randomUUID();
-  const post = element('form', { action: INTAKE_URL, target: 'receipt', method: 'post', hidden: '' });
-  const payloadField = element('input', { type: 'hidden', name: 'payload' });
-  payloadField.value = JSON.stringify({ id: submissionId, answers: data, website: byId('website').value });
-  post.append(payloadField);
-  document.body.append(post);
+  intake.action = INTAKE_URL;
+  byId('intake-payload').value = JSON.stringify({ id: submissionId, answers: data, website: byId('website').value });
   setWorking(true);
   announce('Отправляем ответы…', true);
   timer = setTimeout(() => unlock('Подтверждение пока не пришло. Ответы остались в форме. Можно нажать «Отправить» ещё раз.'), 25000);
-  post.submit();
-  post.remove();
+  intake.submit();
 });
 
 window.addEventListener('message', (event) => {
@@ -247,6 +244,7 @@ window.addEventListener('message', (event) => {
     return;
   }
   clearTimeout(timer);
+  intake.reset();
   form.reset();
   answers.clear();
   form.hidden = true;
