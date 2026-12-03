@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="referrer" content="no-referrer">
+  <meta name="description" content="Опрос команды СибТехноСтрой для подготовки стратегии на 2027 год.">
+  <meta name="theme-color" content="#111111">
+  <title>Как тебе работается в СТС? — СибТехноСтрой</title>
+  <link rel="icon" href="assets/sts-logo.png" type="image/png">
+  <link rel="stylesheet" href="styles.css">
+  <script type="module" src="app.js"></script>
+</head>
+<body>
+  <a class="skip" href="#survey">Перейти к анкете</a>
+  <header class="masthead">
+    <div class="shell">
+      <div class="topbar">
+        <a class="brand" href="https://sts19.ru/" aria-label="СибТехноСтрой, сайт компании">
+          <img src="assets/sts-logo.png" width="47" height="31" alt="">
+          <span>СибТехноСтрой</span>
+        </a>
+        <span class="topline">Опрос команды</span>
+      </div>
+      <div class="hero">
+        <div class="hero-copy">
+          <p class="eyebrow"><span></span> Стратегия 2027</p>
+          <h1>Как тебе работается <em>в СТС?</em></h1>
+          <p class="hero-note">Хочу услышать, как выглядит работа с твоей стороны. Что помогает тебе делать её хорошо? Где мы усложняем друг другу работу? Что ты бы изменил первым делом?</p>
+        </div>
+        <div class="hero-graphic" aria-hidden="true"><i></i><i></i><i></i></div>
+      </div>
+    </div>
+  </header>
+  <main class="shell layout" id="survey">
+    <aside class="guide" aria-labelledby="guide-title">
+      <div class="guide-top">
+        <p id="guide-title" class="guide-title">Анкета сотрудника</p>
+        <p class="muted">8 вопросов. Любой можно пропустить.</p>
+      </div>
+      <nav aria-label="Разделы анкеты" id="sections"></nav>
+      <p class="privacy"><strong>Без входа и контактов</strong>Форма не запрашивает твоё имя и почту. Ответы видит владелец закрытой таблицы СТС.</p>
+    </aside>
+    <div>
+      <noscript><p class="card">Для прохождения анкеты включи JavaScript и обнови страницу.</p></noscript>
+      <form class="card" id="feedback" aria-label="Анкета сотрудника" hidden>
+        <div class="card-heading">
+          <div class="step-kicker" id="step-kicker"></div>
+          <h2 tabindex="-1" id="step-title"></h2>
+          <p class="step-intro" id="step-intro"></p>
+          <div class="meter" role="progressbar" aria-label="Раздел анкеты" aria-valuemin="1" aria-valuemax="3" aria-valuenow="1"><span></span></div>
+        </div>
+        <div id="questions"></div>
+        <div class="controls">
+          <p id="form-status" role="status" aria-live="polite"></p>
+          <div class="buttons">
+            <button type="button" class="button secondary" id="back" hidden>Назад</button>
+            <button type="button" class="button primary" id="next">Продолжить</button>
+            <button type="submit" class="button primary" id="submit" hidden>Отправить ответы</button>
+          </div>
+        </div>
+      </form>
+      <section class="card thanks" id="thanks" hidden>
+        <span class="receipt-mark" aria-hidden="true">✓</span>
+        <h2 tabindex="-1">Спасибо, что рассказал</h2>
+        <p>Ответы получены. После опроса мы расскажем команде, что услышали и с каких изменений начнём.</p>
+      </section>
+      <iframe name="receipt" id="receipt" title="Подтверждение записи ответа" hidden></iframe>
+    </div>
+  </main>
+  <footer class="shell footer"><span>СибТехноСтрой</span><a href="https://sts19.ru/">Сайт компании</a></footer>
+</body>
+</html>
